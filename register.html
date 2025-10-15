@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See More - Register Page</title>
+
+    <!-- bootstrap css link -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <!-- bootstrap js link -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- font awesome cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <!-- External css -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="./img/logo.png">
+
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar_color">
+        <a class="navbar-brand" href="#"><img src="./img/logo1.png" alt="" class="logo_img"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar"
+            aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbar">
+            <ul class="navbar-nav m-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link text-white" href="about.html"><i class="fa-regular fa-address-card"></i></i>
+                        About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="services.html"><i class="fa-brands fa-servicestack"></i>
+                        Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="gallery.html"><i class="fa-solid fa-image"></i> Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="product.html"><i class="fa-solid fa-shop"></i>
+                        Product</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="register.html"><i class="fa-solid fa-user"></i> Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="login.html"><i class="fa-solid fa-right-to-bracket"></i>
+                        Login</a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <div class="container">
+        <div class="row py-5">
+            <div class="col-md-12 text-center">
+                <h2 class="text-danger">Register Form</h2>
+            </div>
+        </div>
+        <div class="row py-4">
+            <div class="col-md-10 mx-auto">
+                <form action="login.html" name="registerForm" onsubmit="return validateRegisterForm()" method="post">
+                    <div class="row py-4">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>First Name : <sup class="text-danger">*</sup></label>
+                                <input type="text" class="form-control" name="fname">
+                                <div class="error" id="fnameErr"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Middle Name : [optional]</label>
+                                <input type="text" class="form-control" name="mname">
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Last Name : <sup class="text-danger">*</sup></label>
+                                <input type="text" class="form-control" name="lname">
+                                <div class="error" id="lnameErr"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Email : <sup class="text-danger">*</sup></label>
+                                <input type="text" class="form-control" name="email">
+                                <div class="error" id="emailErr"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Mobile No : <sup class="text-danger">*</sup></label>
+                                <input type="text" class="form-control" name="mobile" maxlength="10">
+                                <div class="error" id="mobileErr"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Password -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Password : <sup class="text-danger">*</sup></label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" name="password" id="password">
+                                    <span class="input-group-text">
+                                        <i class="fa-solid fa-eye" id="togglePassword" style="cursor: pointer;"></i>
+                                    </span>
+                                </div>
+                                <div class="error" id="passwordErr"></div>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Confirm Password : <sup class="text-danger">*</sup></label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" name="cfpassword" id="cpassword">
+                                    <span class="input-group-text">
+                                        <i class="fa-solid fa-eye" id="toggleCPassword" style="cursor: pointer;"></i>
+                                    </span>
+                                </div>
+                                <div class="error" id="cfpasswordErr"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Address <sup class="text-danger">*</sup></label>
+                                <textarea name="address" class="form-control"></textarea>
+                                <div class="error" id="addressErr"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row py-4">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Country <sup class="text-danger">*</sup></label>
+                                <select name="country" id="countries" class="form-control">
+
+                                </select>
+                                <div class="error" id="countryErr"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>State <sup class="text-danger">*</sup></label>
+                                <select name="state" class="form-control" id="states">
+
+                                </select>
+                                <div class="error" id="stateErr"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>City : <sup class="text-danger">*</sup></label>
+                                <select name="city" class="form-control" id="city">
+                                </select>
+                                <div class="error" id="cityErr"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" class="btn btn-success">
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="login.html" class="text-center">Already Register ? Login Now</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Footer Starts -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>See More Innovation Pvt. Ltd.</h3>
+                <!-- <p>Your trusted partner for family trips, vacations, and memorable experiences worldwide.</p> -->
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Homepage</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="product.html">Product</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: info@seemorecase.com</p>
+                <p>Phone: +91 90169 91596</p>
+                <p>Location: Ahmedabad, India</p>
+            </div>
+
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <a href="https://www.facebook.com/share/14Nqua2bVsH/?mibextid=wwXIfr"><i
+                        class="fa-brands fa-facebook"></i> Facebook</a> |
+                <a href="https://www.instagram.com/vedant__1904?"><i class="fa-brands fa-instagram"></i> Instagram</a> |
+                <a href="https://www.linkedin.com/in/vedant-dayala-27253637b/"><i class="fa-brands fa-linkedin"></i>
+                    linkedin</a>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">© 2025 <a href="https://www.seemorecase.in/">See More Innovation Pvt. Ltd.</a> | Co. All Rights Reserved.</p>
+
+    </footer>
+    <!-- Footer Ends -->
+    <script src="register.js"></script>
+
+</body>
+
+</html>
